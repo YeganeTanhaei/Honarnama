@@ -1,0 +1,412 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block head %}
+    <!-- Favicon -->
+    <link href="{% static 'mainpage/img/favicon.ico' %}" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500&family=Roboto:wght@500;700;900&display=swap"
+          rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="{% static 'mainpage/lib/animate/animate.min.css' %}" rel="stylesheet">
+    <link href="{% static 'mainpage/lib/owlcarousel/assets/owl.carousel.min.css' %}" rel="stylesheet">
+    <link href="{% static 'mainpage/lib/lightbox/css/lightbox.min.css' %}" rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="{% static 'mainpage/css/bootstrap.min.css' %}" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="{% static 'mainpage/css/style.css' %}" rel="stylesheet">
+
+    <style>
+        body, h1, h2, h3, h4, h5, h6, p, a, button, input {
+            font-family: 'Vazirmatn', sans-serif !important;
+        }
+
+        .hero-subtitle {
+            letter-spacing: 3px;
+            font-weight: 500;
+        }
+
+        .service-card {
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, #0d6efd, #0099ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+
+    <!-- Carousel Start -->
+    <div class="container-fluid p-0 pb-5">
+        <div class="owl-carousel header-carousel position-relative">
+            <!-- Slide 1 -->
+            <div class="owl-carousel-item position-relative">
+                <img class="img-fluid" src="{% static 'mainpage/img/carousel-1.jpg' %}" alt="چاپ بنر تبلیغاتی">
+                <div class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center"
+                     style="background: rgba(13, 20, 40, 0.75);">
+                    <div class="container">
+                        <div class="row justify-content-center">
+                            <div class="col-12 col-lg-8 text-center">
+                                <h5 class="text-white text-uppercase mb-3 animated slideInDown hero-subtitle">گروه
+                                    تبلیغاتی هنرنما</h5>
+                                <h1 class="display-3 text-white animated slideInDown mb-4 fw-bold">چاپ بنر با کیفیت
+                                    صنعتی</h1>
+                                <p class="fs-5 fw-medium text-white-50 mb-4 pb-2">
+                                    بنرهای تبلیغاتی شما را با جدیدترین دستگاه‌های چاپ عریض و مرکب‌های ضدآفتاب اروپایی
+                                    تولید می‌کنیم.
+                                    ماندگاری رنگ تضمینی، تحویل فوری و قیمت رقابتی.
+                                </p>
+                                <a href="{% url 'category_summary' %}"
+                                   class="btn btn-primary btn-lg py-3 px-5 me-3 animated slideInLeft rounded-pill">
+                                    <i class="fa fa-shopping-cart me-2"></i>دیدن محصولات
+                                </a>
+                                <a href="{% url 'contact' %}"
+                                   class="btn btn-outline-light btn-lg py-3 px-5 animated slideInRight rounded-pill">
+                                    <i class="fa fa-phone me-2"></i>مشاوره رایگان
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <!-- Carousel End -->
+
+
+    <!-- Feature Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3 wow fadeIn" data-wow-delay="0.1s">
+                    <div class="d-flex align-items-center justify-content-between mb-2">
+                        <div class="d-flex align-items-center justify-content-center bg-primary rounded-3"
+                             style="width: 60px; height: 60px;">
+                            <i class="fa fa-award fa-2x text-white"></i>
+                        </div>
+                        <h1 class="display-1 text-light mb-0 fw-bold">۰۱</h1>
+                    </div>
+                    <h5 class="fw-bold mb-2">کیفیت صنعتی</h5>
+                    <p class="text-muted small">استفاده از دستگاه‌های روز اروپا و مواد اولیه درجه یک</p>
+                </div>
+                <div class="col-md-6 col-lg-3 wow fadeIn" data-wow-delay="0.3s">
+                    <div class="d-flex align-items-center justify-content-between mb-2">
+                        <div class="d-flex align-items-center justify-content-center bg-primary rounded-3"
+                             style="width: 60px; height: 60px;">
+                            <i class="fa fa-clock fa-2x text-white"></i>
+                        </div>
+                        <h1 class="display-1 text-light mb-0 fw-bold">۰۲</h1>
+                    </div>
+                    <h5 class="fw-bold mb-2">تحویل فوری</h5>
+                    <p class="text-muted small">امکان چاپ و تحویل کمتر از ۴ ساعت برای سفارشات فوری</p>
+                </div>
+                <div class="col-md-6 col-lg-3 wow fadeIn" data-wow-delay="0.5s">
+                    <div class="d-flex align-items-center justify-content-between mb-2">
+                        <div class="d-flex align-items-center justify-content-center bg-primary rounded-3"
+                             style="width: 60px; height: 60px;">
+                            <i class="fa fa-pencil-ruler fa-2x text-white"></i>
+                        </div>
+                        <h1 class="display-1 text-light mb-0 fw-bold">۰۳</h1>
+                    </div>
+                    <h5 class="fw-bold mb-2">طراحی رایگان</h5>
+                    <p class="text-muted small">طراحی اختصاصی بدون هزینه برای تمام سفارشات بالای ۵۰۰ هزار تومان</p>
+                </div>
+                <div class="col-md-6 col-lg-3 wow fadeIn" data-wow-delay="0.7s">
+                    <div class="d-flex align-items-center justify-content-between mb-2">
+                        <div class="d-flex align-items-center justify-content-center bg-primary rounded-3"
+                             style="width: 60px; height: 60px;">
+                            <i class="fa fa-shield-alt fa-2x text-white"></i>
+                        </div>
+                        <h1 class="display-1 text-light mb-0 fw-bold">۰۴</h1>
+                    </div>
+                    <h5 class="fw-bold mb-2">ضمانت کیفیت</h5>
+                    <p class="text-muted small">گارانتی ماندگاری رنگ و کیفیت چاپ تا ۲ سال</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Feature End -->
+
+
+    <!-- About Start -->
+    <div class="container-fluid bg-light overflow-hidden my-5 px-lg-0">
+        <div class="container about px-lg-0">
+            <div class="row g-0 mx-lg-0">
+                <div class="col-lg-6 ps-lg-0" style="min-height: 400px;">
+                    <div class="position-relative h-100">
+                        <img class="position-absolute img-fluid w-100 h-100" src="{% static 'mainpage/img/honarnama.jpg' %}"
+                             style="object-fit: cover;" alt="درباره گروه تبلیغاتی هنرنما">
+                    </div>
+                </div>
+                <div class="col-lg-6 about-text py-5 wow fadeIn text-end" dir="rtl" data-wow-delay="0.5s">
+                    <div class="p-lg-5 pe-lg-0">
+                        <div class="section-title text-end">
+                            <h6 class="text-primary text-uppercase fw-bold mb-2">درباره ما</h6>
+                            <h1 class="display-5 mb-4">۱۵ سال تجربه در صنعت چاپ و تبلیغات</h1>
+                        </div>
+                        <p class="mb-4 pb-2 text-muted">
+                            گروه تبلیغاتی هنرنما از سال ۱۳۸۹ فعالیت خود را در زمینه چاپ و تبلیغات آغاز کرده است.
+                            ما با بهره‌گیری از تکنولوژی روز دنیا و تیمی متخصص، آماده ارائه خدمات جامع به کسب‌وکارهای
+                            کوچک و بزرگ هستیم.
+                            از طراحی لوگو و هویت بصری گرفته تا تولید بنرهای غول‌پیکر شهری، در کنار شماییم.
+                        </p>
+
+                        <a href="{% url 'about' %}" class="btn btn-primary py-3 px-5 rounded-pill">
+                            داستان ما را بخوانید <i class="fa fa-arrow-left me-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- About End -->
+
+
+    <!-- category Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="section-title text-center mb-5">
+                <h6 class="text-primary text-uppercase fw-bold">خدمات تخصصی</h6>
+                <h1 class="display-5">راه‌حل‌های جامع تبلیغاتی</h1>
+                <p class="text-muted mt-3">از ایده‌پردازی تا اجرای نهایی، تمام نیازهای تبلیغاتی شما در یک مجموعه</p>
+            </div>
+            <div class="row g-4">
+                {% for category in category %}
+                    <div class="col-md-6 col-lg-4 wow fadeInUp" data-wow-delay="0.1s">
+                        <div class="service-item">
+                            <div class="overflow-hidden">
+                                <a href="{% url 'category_products' category.name %}"> <img class="img-fluid"
+                                                                                            src="{{ category.image.url }}"
+                                                                                            alt=""></a>
+                            </div>
+                            <div class="p-4 text-center border border-5 border-light border-top-0">
+                                <h4 class="mb-3">{{ category.name }} </h4>
+                            <a class="fw-medium"
+                                   href="{% url 'category_products' category.name %}">سفارش {{ category.name }}<i
+                                        class="fa fa-arrow-right ms-2"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    <!-- category End -->
+
+
+    <!-- Why Us Start -->
+    <div class="container-fluid bg-light overflow-hidden my-5 px-lg-0">
+        <div class="container feature px-lg-0">
+            <div class="row g-0 mx-lg-0">
+                <div class="col-lg-6 feature-text py-5 wow fadeIn text-end" dir="rtl" data-wow-delay="0.5s">
+                    <div class="p-lg-5 ps-lg-0">
+                        <div class="section-title text-end">
+                            <h6 class="text-primary text-uppercase fw-bold mb-2">چرا هنرنما؟</h6>
+                            <h1 class="display-5 mb-4">تفاوت ما در جزئیات است</h1>
+                        </div>
+                        <p class="mb-4 pb-2 text-muted">
+                            ما فقط یک چاپخانه نیستیم؛ شریک تجاری شما در مسیر رشد برندتان هستیم.
+                            تفاوت ما در تعهد به کیفیت، رعایت زمان‌بندی و پشتیبانی دائمی است.
+                        </p>
+                        <div class="row g-4">
+                            <div class="col-6">
+                                <div class="d-flex align-items-center">
+                                    <div class="d-flex flex-shrink-0 align-items-center justify-content-center bg-white shadow-sm rounded-3"
+                                         style="width: 60px; height: 60px;">
+                                        <i class="fa fa-print fa-2x text-primary"></i>
+                                    </div>
+                                    <div class="me-3">
+                                        <p class="mb-1 text-muted small">تجهیزات</p>
+                                        <h5 class="mb-0 fw-bold">صنعتی</h5>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="d-flex align-items-center">
+                                    <div class="d-flex flex-shrink-0 align-items-center justify-content-center bg-white shadow-sm rounded-3"
+                                         style="width: 60px; height: 60px;">
+                                        <i class="fa fa-palette fa-2x text-primary"></i>
+                                    </div>
+                                    <div class="me-3">
+                                        <p class="mb-1 text-muted small">تیم</p>
+                                        <h5 class="mb-0 fw-bold">خلاق</h5>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="d-flex align-items-center">
+                                    <div class="d-flex flex-shrink-0 align-items-center justify-content-center bg-white shadow-sm rounded-3"
+                                         style="width: 60px; height: 60px;">
+                                        <i class="fa fa-comments fa-2x text-primary"></i>
+                                    </div>
+                                    <div class="me-3">
+                                        <p class="mb-1 text-muted small">مشاوره</p>
+                                        <h5 class="mb-0 fw-bold">تخصصی</h5>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="d-flex align-items-center">
+                                    <div class="d-flex flex-shrink-0 align-items-center justify-content-center bg-white shadow-sm rounded-3"
+                                         style="width: 60px; height: 60px;">
+                                        <i class="fa fa-headset fa-2x text-primary"></i>
+                                    </div>
+                                    <div class="me-3">
+                                        <p class="mb-1 text-muted small">پشتیبانی</p>
+                                        <h5 class="mb-0 fw-bold">۲۴ ساعته</h5>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 pe-lg-0" style="min-height: 400px;">
+                    <div class="position-relative h-100">
+                        <img class="position-absolute img-fluid w-100 h-100"
+                             src="{% static 'mainpage/img/IMG_9974.jpg' %}"
+                             style="object-fit: cover;" alt="چرا گروه هنرنما">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Why Us End -->
+
+
+    <!-- Partners Start -->
+        <div class="container-xxl py-5">
+        <div class="container">
+            <div class="container-xxl py-5 wow fadeInUp" data-wow-delay="0.1s">
+                <div class="container-xxl py-5">
+                    <div class="container">
+                        <div class="section-title text-center">
+                            <h1 class="display-5 mb-5">افتخار همکاری با برترین مجموعه‌ها</h1>
+                        </div>
+                        <div class="container-xxl py-5 wow fadeInUp" data-wow-delay="0.1s">
+                            <div class="container">
+                                <div class="owl-carousel testimonial-carousel brands-carousel">
+                                    {% for brand in brands %}
+                                        <div class="testimonial-item text-center">
+                                            <div class="bg-white shadow-sm rounded p-4 mx-2 hov-card">
+                                                <img class="img-fluid mx-auto mb-3" src="{{ brand.image.url }}"
+                                                     alt="{{ brand.title }}"
+                                                     style="width: 120px; height: 120px; object-fit: contain;">
+                                                <h5 class="mb-0">{{ brand.title }}</h5>
+                                            </div>
+                                        </div>
+                                    {% empty %}
+                                        <p class="text-center">هنوز برندی ثبت نشده است.</p>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Partners End -->
+
+
+    <!-- Team Start -->
+    <div class="container">
+        <div class="section-title text-center mb-5">
+            <h6 class="text-primary text-uppercase fw-bold">تیم متخصص</h6>
+            <h1 class="display-5">با متخصصان ما آشنا شوید</h1>
+        </div>
+        <div class="row g-4">
+            {% for member in team_members %}
+                <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.{{ forloop.counter }}s">
+                    <div class="team-item">
+                        <div class="overflow-hidden position-relative">
+                            <img class="img-fluid" src="{{ member.image.url }}" alt="{{ member.full_name }}">
+                            <div class="team-social">
+                                {% if member.whatsapp_url %}
+                                    <a class="btn btn-square" href="{{ member.whatsapp_url }}"><i
+                                            class="fab fa-whatsapp"></i></a>
+                                {% endif %}
+
+                                {% if member.telegram_url %}
+                                    <a class="btn btn-square" href="{{ member.telegram_url }}"><i
+                                            class="fab fa-telegram"></i></a>
+                                {% endif %}
+
+                                {% if member.instagram_url %}
+                                    <a class="btn btn-square" href="{{ member.instagram_url }}"><i
+                                            class="fab fa-instagram"></i></a>
+                                {% endif %}
+                            </div>
+                        </div>
+                        <div class="text-center border border-5 border-light border-top-0 p-4">
+                            <h5 class="mb-0">{{ member.full_name }}</h5>
+                            <small>{{ member.designation }}</small>
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <p class="text-center">هنوز عضوی برای تیم ثبت نشده است.</p>
+            {% endfor %}
+        </div>
+    </div>
+    <!-- Team End -->
+
+
+    <!-- CTA Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="bg-primary rounded p-5 text-center text-white wow fadeInUp" data-wow-delay="0.1s">
+                <h2 class="mb-4">آماده شروع همکاری هستید؟</h2>
+                <p class="mb-4 fs-5">همین امروز با ما تماس بگیرید و از مشاوره رایگان تبلیغاتی بهره‌مند شوید.
+                </p>
+                <a class="btn btn-light btn-lg rounded-pill px-5 py-3 fw-bold" href="tel:+98123456789">
+                    <i class="fa fa-phone-alt me-2"></i>۰۱۲۳۴۵۶۷۸۹۰
+                </a>
+                <a class="btn btn-outline-light btn-lg rounded-pill py-3 px-5" href="{% url 'category_summary' %}">
+                    <i class="fa fa-shopping-cart me-2"></i>مشاهده محصولات
+                </a>
+            </div>
+        </div>
+    </div>
+    <!-- CTA End -->
+
+{% endblock %}
+
+{% block js %}
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'mainpage/lib/wow/wow.min.js' %}"></script>
+    <script src="{% static 'mainpage/lib/easing/easing.min.js' %}"></script>
+    <script src="{% static 'mainpage/lib/waypoints/waypoints.min.js' %}"></script>
+    <script src="{% static 'mainpage/lib/counterup/counterup.min.js' %}"></script>
+    <script src="{% static 'mainpage/lib/owlcarousel/owl.carousel.min.js' %}"></script>
+    <script src="{% static 'mainpage/lib/isotope/isotope.pkgd.min.js' %}"></script>
+    <script src="{% static 'mainpage/lib/lightbox/js/lightbox.min.js' %}"></script>
+
+    <!-- Template Javascript -->
+    <script src="{% static 'mainpage/js/main.js' %}"></script>
+
+
+{% endblock %}

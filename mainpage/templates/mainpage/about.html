@@ -1,0 +1,331 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block head %}
+    <!-- Favicon -->
+    <link href="{% static 'mainpage/img/favicon.ico' %}" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500&family=Roboto:wght@500;700;900&display=swap"
+          rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn&display=swap" rel="stylesheet">
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="{% static 'mainpage/lib/animate/animate.min.css' %}" rel="stylesheet">
+    <link href="{% static 'mainpage/lib/owlcarousel/assets/owl.carousel.min.css' %}" rel="stylesheet">
+    <link href="{% static 'mainpage/lib/lightbox/css/lightbox.min.css' %}" rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="{% static 'mainpage/css/bootstrap.min.css' %}" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="{% static 'mainpage/css/style.css' %}" rel="stylesheet">
+
+    <style>
+        body, h1, h2, h3, h4, h5, h6, p, a, button, input {
+            font-family: 'Vazirmatn', sans-serif !important;
+        }
+
+        .about-img {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-img::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.1);
+            transition: 0.5s;
+        }
+
+        .about-img:hover::before {
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .feature-box {
+            transition: 0.3s;
+        }
+
+        .feature-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .counter-item {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .counter-item h2 {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #0d6efd;
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+    <!-- Page Header Start -->
+    <div class="container-fluid page-header py-5 mb-5 text-end">
+        <div class="container py-5">
+            <h1 class="display-3 text-white mb-3 animated slideInDown">درباره‌ی ما</h1>
+            <nav aria-label="breadcrumb animated slideInDown">
+                <ol class="breadcrumb justify-content-end">
+                    <li class="breadcrumb-item"><a class="text-white" href="{% url 'about' %}">درباره‌ی ما
+                    </a></li>
+                    <li class="breadcrumb-item"><a class="text-white" href="#">صفحات</a></li>
+
+                    <li class="breadcrumb-item"><a class="text-white" href="{% url 'index' %}">خانه</a></li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+    <!-- Page Header End -->
+
+    <!-- About Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="about-img position-relative overflow-hidden p-5 pe-0">
+                        <img class="img-fluid w-100" src="{% static 'mainpage/img/IMG_0130.jpg' %}" alt="درباره ما">
+                    </div>
+                </div>
+                <div class="col-lg-6 wow fadeInUp text-end" data-wow-delay="0.5s" dir="rtl">
+                    <h1 class="display-5 mb-4">ما چه کسانی هستیم؟</h1>
+                    <p class="mb-4">
+                        ما یک تیم متخصص در زمینه طراحی و چاپ انواع بنر، پوستر و تابلوهای تبلیغاتی هستیم.
+                        با سال‌ها تجربه در این صنعت، افتخار داریم که به مشتریان عزیز خدمات با کیفیت و حرفه‌ای ارائه
+                        دهیم.
+                    </p>
+                    <p class="mb-4">
+                        هدف ما رضایت کامل مشتریان از طریق ارائه محصولات با کیفیت، قیمت مناسب و تحویل به موقع است.
+                        ما از جدیدترین تکنولوژی‌های روز دنیا برای تولید محصولات خود استفاده می‌کنیم.
+                    </p>
+                    <div class="row g-3">
+                        <div class="col-sm-6">
+                            <div class="d-flex align-items-center">
+                                <div class="flex-shrink-0 btn-lg-square rounded-circle bg-primary text-white d-flex align-items-center justify-content-center"
+                                     style="width: 50px; height: 50px;">
+                                    <i class="fa fa-check"></i>
+                                </div>
+                                <div class="me-3">
+                                    <h6 class="mb-0">کیفیت برتر</h6>
+                                    <small>استفاده از بهترین مواد اولیه</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="d-flex align-items-center">
+                                <div class="flex-shrink-0 btn-lg-square rounded-circle bg-primary text-white d-flex align-items-center justify-content-center"
+                                     style="width: 50px; height: 50px;">
+                                    <i class="fa fa-clock"></i>
+                                </div>
+                                <div class="me-3">
+                                    <h6 class="mb-0">تحویل به موقع</h6>
+                                    <small>رعایت زمان تحویل تعهدات</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="d-flex align-items-center">
+                                <div class="flex-shrink-0 btn-lg-square rounded-circle bg-primary text-white d-flex align-items-center justify-content-center"
+                                     style="width: 50px; height: 50px;">
+                                    <i class="fa fa-headset"></i>
+                                </div>
+                                <div class="me-3">
+                                    <h6 class="mb-0">پشتیبانی 24/7</h6>
+                                    <small>همیشه در کنار شما هستیم</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="d-flex align-items-center">
+                                <div class="flex-shrink-0 btn-lg-square rounded-circle bg-primary text-white d-flex align-items-center justify-content-center"
+                                     style="width: 50px; height: 50px;">
+                                    <i class="fa fa-tag"></i>
+                                </div>
+                                <div class="me-3">
+                                    <h6 class="mb-0">قیمت مناسب</h6>
+                                    <small>بهترین قیمت در بازار</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <a class="btn btn-primary rounded-pill py-3 px-5 mt-4" href="{% url 'contact' %}">تماس با ما</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- About End -->
+
+    <!-- Features Start -->
+    <div class="container-xxl py-5 bg-light">
+        <div class="container">
+            <div class="section-title text-center mb-5">
+                <h1 class="display-5">چرا ما را انتخاب کنید؟</h1>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3 wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="feature-box bg-white p-4 rounded text-center h-100">
+                        <div class="btn-lg-square rounded-circle bg-primary text-white mx-auto mb-4 d-flex align-items-center justify-content-center"
+                             style="width: 80px; height: 80px;">
+                            <i class="fa fa-print fa-2x"></i>
+                        </div>
+                        <h5 class="mb-3">چاپ با کیفیت</h5>
+                        <p class="mb-0">استفاده از دستگاه‌های چاپ صنعتی با بالاترین کیفیت و دقت رنگ</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 wow fadeInUp" data-wow-delay="0.3s">
+                    <div class="feature-box bg-white p-4 rounded text-center h-100">
+                        <div class="btn-lg-square rounded-circle bg-primary text-white mx-auto mb-4 d-flex align-items-center justify-content-center"
+                             style="width: 80px; height: 80px;">
+                            <i class="fa fa-paint-brush fa-2x"></i>
+                        </div>
+                        <h5 class="mb-3">طراحی اختصاصی</h5>
+                        <p class="mb-0">تیم طراحی حرفه‌ای برای ایجاد طرح‌های منحصر به فرد و خلاقانه</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 wow fadeInUp" data-wow-delay="0.5s">
+                    <div class="feature-box bg-white p-4 rounded text-center h-100">
+                        <div class="btn-lg-square rounded-circle bg-primary text-white mx-auto mb-4 d-flex align-items-center justify-content-center"
+                             style="width: 80px; height: 80px;">
+                            <i class="fa fa-truck fa-2x"></i>
+                        </div>
+                        <h5 class="mb-3">ارسال سریع</h5>
+                        <p class="mb-0">ارسال به سراسر کشور با بسته‌بندی مناسب و ایمن</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 wow fadeInUp" data-wow-delay="0.7s">
+                    <div class="feature-box bg-white p-4 rounded text-center h-100">
+                        <div class="btn-lg-square rounded-circle bg-primary text-white mx-auto mb-4 d-flex align-items-center justify-content-center"
+                             style="width: 80px; height: 80px;">
+                            <i class="fa fa-shield-alt fa-2x"></i>
+                        </div>
+                        <h5 class="mb-3">ضمانت کیفیت</h5>
+                        <p class="mb-0">ضمانت بازگشت وجه در صورت عدم رضایت از کیفیت محصول</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Features End -->
+
+    <!-- Mission & Vision Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-6 wow fadeInUp text-end" data-wow-delay="0.1s" dir="rtl">
+                    <div class="border-end border-5 border-primary pe-4">
+                        <h6 class="text-body text-uppercase mb-2">اهداف ما</h6>
+                        <h1 class="display-6 mb-4">مأموریت ما</h1>
+                        <p class="mb-4">
+                            ارائه خدمات چاپ و طراحی با بالاترین کیفیت، استفاده از مواد اولیه درجه یک و
+                            ایجاد رابطه بلندمدت با مشتریان بر پایه اعتماد و کیفیت.
+                        </p>
+                        <a class="btn btn-outline-primary py-3 px-5" href="{% url 'category_summary' %}">مشاهده
+                            محصولات</a>
+                    </div>
+                </div>
+                <div class="col-lg-6 wow fadeInUp text-end" data-wow-delay="0.5s" dir="rtl">
+                    <div class="border-end border-5 border-primary pe-4">
+                        <h6 class="text-body text-uppercase mb-2">آینده ما</h6>
+                        <h1 class="display-6 mb-4">چشم‌انداز ما</h1>
+                        <p class="mb-4">
+                            تبدیل شدن به بزرگترین و معتبرترین مرکز چاپ و طراحی در کشور،
+                            با گسترش خدمات به تمام استان‌ها و استفاده از فناوری‌های روز دنیا.
+                        </p>
+                        <a class="btn btn-outline-primary py-3 px-5" href="{% url 'contact' %}">همکاری با ما</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Mission & Vision End -->
+    <!-- Team Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="section-title text-center">
+                <h1 class="display-5 mb-5">اعضای تیم</h1>
+            </div>
+            <div class="row g-4">
+                {% for member in team_members %}
+                    <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.{{ forloop.counter }}s">
+                        <div class="team-item">
+                            <div class="overflow-hidden position-relative">
+                                <img class="img-fluid" src="{{ member.image.url }}" alt="{{ member.full_name }}">
+                                <div class="team-social">
+                                    {% if member.whatsapp_url %}
+                                        <a class="btn btn-square" href="{{ member.whatsapp_url }}"><i
+                                                class="fab fa-whatsapp"></i></a>
+                                    {% endif %}
+
+                                    {% if member.telegram_url %}
+                                        <a class="btn btn-square" href="{{ member.telegram_url }}"><i
+                                                class="fab fa-telegram"></i></a>
+                                    {% endif %}
+
+                                    {% if member.instagram_url %}
+                                        <a class="btn btn-square" href="{{ member.instagram_url }}"><i
+                                                class="fab fa-instagram"></i></a>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div class="text-center border border-5 border-light border-top-0 p-4">
+                                <h5 class="mb-0">{{ member.full_name }}</h5>
+                                <small>{{ member.designation }}</small>
+                            </div>
+                        </div>
+                    </div>
+                {% empty %}
+                    <p class="text-center">هنوز عضوی برای تیم ثبت نشده است.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    <!-- Team End -->
+    <!-- Call to Action Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="bg-primary rounded p-5 text-center text-white wow fadeInUp" data-wow-delay="0.1s">
+                <h2 class="mb-4">آماده سفارش طراحی و چاپ هستید؟</h2>
+                <p class="mb-4 fs-5">با ما تماس بگیرید یا همین حالا سفارش خود را ثبت کنید. تیم ما در اسرع وقت پاسخگوی
+                    شما خواهد بود.</p>
+                <a class="btn btn-light btn-lg rounded-pill py-3 px-5 me-3" href="{% url 'contact' %}">
+                    <i class="fa fa-phone-alt me-2"></i>تماس با ما
+                </a>
+                <a class="btn btn-outline-light btn-lg rounded-pill py-3 px-5" href="{% url 'category_summary' %}">
+                    <i class="fa fa-shopping-cart me-2"></i>مشاهده محصولات
+                </a>
+            </div>
+        </div>
+    </div>
+    <!-- Call to Action End -->
+{% endblock %}
+
+{% block js %}
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'mainpage/lib/wow/wow.min.js' %}"></script>
+    <script src="{% static 'mainpage/lib/easing/easing.min.js' %}"></script>
+    <script src="{% static 'mainpage/lib/waypoints/waypoints.min.js' %}"></script>
+    <script src="{% static 'mainpage/lib/counterup/counterup.min.js' %}"></script>
+    <script src="{% static 'mainpage/lib/owlcarousel/owl.carousel.min.js' %}"></script>
+    <script src="{% static 'mainpage/lib/isotope/isotope.pkgd.min.js' %}"></script>
+    <script src="{% static 'mainpage/lib/lightbox/js/lightbox.min.js' %}"></script>
+
+    <!-- Template Javascript -->
+    <script src="{% static 'mainpage/js/main.js' %}"></script>
+
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends 'basedashboard.html' %}
+{% load static %}
+{% block head %}
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn&display=swap" rel="stylesheet">
+	<style>
+        body, h1, h2, h3, h4, h5, h6, p, a, button, input {
+            font-family: 'Vazirmatn', sans-serif !important;
+        }
+    </style>
+{% endblock %}
+<!-- Register Form Start -->
+{% block dashboard_content %}
+    <div class="container-fluid p-0 mb-5 wow fadeIn" data-wow-delay="0.1s">
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-md-6 text-end">
+                    <h3 class="text-center text-primary fw-medium mb-4">ویرایش حساب کاربری</h3>
+                    <form method="POST" action="{% url 'update_user' %}">
+                        {% csrf_token %}
+                        {{ user_form.as_p }}
+                        <div class="d-flex justify-content-center">
+                            <button type="submit" class="btn btn-primary py-6 px-5" style="border-radius: 20px;">
+                                ویرایش
+                            </button>
+                        </div>
+                    </form>
+                    <div class="text-center mt-3">
+                        <a class="text-primary fw-medium" href="{% url 'update_password' %}">می‌خواهید رمز عبور خود
+                            را تغییر دهید؟</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+<!-- Register Form End -->

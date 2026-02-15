@@ -1,0 +1,557 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load humanize %}
+
+{% block head %}
+    <link href="{% static 'mainpage/img/favicon.ico' %}" rel="icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500&family=Roboto:wght@500;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="{% static 'mainpage/lib/animate/animate.min.css' %}" rel="stylesheet">
+    <link href="{% static 'mainpage/lib/owlcarousel/assets/owl.carousel.min.css' %}" rel="stylesheet">
+    <link href="{% static 'mainpage/lib/lightbox/css/lightbox.min.css' %}" rel="stylesheet">
+    <link href="{% static 'mainpage/css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'mainpage/css/style.css' %}" rel="stylesheet">
+
+    <style>
+        body, h1, h2, h3, h4, h5, h6, p, a, button, input, textarea {
+            font-family: 'Vazirmatn', sans-serif !important;
+        }
+
+        /* Breadcrumb Styles */
+        .breadcrumb-wrapper {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 1rem 0;
+            margin-bottom: 2rem;
+        }
+
+        .breadcrumb {
+            margin-bottom: 0;
+        }
+
+        .breadcrumb-item + .breadcrumb-item::before {
+            float: right;
+            padding-left: 0.5rem;
+            padding-right: 0;
+        }
+
+        /* Product Gallery */
+        .product-gallery {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .product-gallery .carousel-item img {
+            height: 500px;
+            object-fit: cover;
+        }
+
+        .thumbnail-nav {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+
+        .thumbnail-nav img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .thumbnail-nav img:hover,
+        .thumbnail-nav img.active {
+            border-color: #0d6efd;
+        }
+
+        /* Product Info */
+        .product-info {
+            padding: 2rem;
+        }
+
+        .product-category {
+            display: inline-block;
+            background: #e3f2fd;
+            color: #0d6efd;
+            padding: 0.35rem 1rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .product-title {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #212529;
+            margin-bottom: 1.5rem;
+            line-height: 1.3;
+        }
+
+        /* Price Section */
+        .price-section {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .price-original {
+            text-decoration: line-through;
+            color: #6c757d;
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .price-current {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #dc3545;
+        }
+
+        .price-current .currency {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #6c757d;
+        }
+
+        .price-normal {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #212529;
+        }
+
+        .discount-badge {
+            display: inline-block;
+            background: #dc3545;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 700;
+            margin-right: 1rem;
+        }
+
+        /* Stock Status */
+        .stock-status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        .stock-available {
+            background: #d1e7dd;
+            color: #0f5132;
+        }
+
+        .stock-infinite {
+            background: #cff4fc;
+            color: #055160;
+        }
+
+        .stock-unavailable {
+            background: #f8d7da;
+            color: #842029;
+        }
+
+        /* Order Form */
+        .order-form {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .form-label {
+            font-weight: 700;
+            color: #495057;
+            margin-bottom: 0.5rem;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .quantity-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid #dee2e6;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .quantity-btn:hover {
+            border-color: #0d6efd;
+            color: #0d6efd;
+        }
+
+        .quantity-input {
+            width: 60px;
+            text-align: center;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            padding: 0.5rem;
+            font-weight: 700;
+        }
+
+        /* Description Textarea */
+        .description-textarea {
+            width: 100%;
+            min-height: 120px;
+            border: 2px solid #dee2e6;
+            border-radius: 12px;
+            padding: 1rem;
+            font-size: 1rem;
+            resize: vertical;
+            transition: all 0.3s ease;
+        }
+
+        .description-textarea:focus {
+            border-color: #0d6efd;
+            box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+            outline: none;
+        }
+
+        .description-hint {
+            font-size: 0.875rem;
+            color: #6c757d;
+            margin-top: 0.5rem;
+        }
+
+        /* Add to Cart Button */
+        .btn-add-cart {
+            width: 100%;
+            padding: 1rem 2rem;
+            font-size: 1.125rem;
+            font-weight: 700;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #0d6efd 0%, #0099ff 100%);
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-add-cart:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(13, 110, 253, 0.3);
+        }
+
+        .btn-add-cart:disabled {
+            background: #6c757d;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Product Description (Admin) */
+        .description-section {
+            margin-top: 3rem;
+            padding: 2rem;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .description-title {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: #212529;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .description-content {
+            color: #495057;
+            line-height: 2;
+            font-size: 1rem;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 5rem 2rem;
+        }
+
+        .empty-state i {
+            font-size: 5rem;
+            color: #dee2e6;
+            margin-bottom: 2rem;
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+
+    {% if product %}
+        <div class="container pb-5">
+            <div class="row g-4">
+                <!-- Product Images -->
+                <div class="col-lg-6">
+                    <div class="product-gallery">
+                        <div id="productCarousel" class="carousel slide" data-bs-ride="false">
+                            <div class="carousel-inner">
+                                {% if product.img.all %}
+                                    {% for image in product.img.all %}
+                                        <div class="carousel-item {% if forloop.first %}active{% endif %}" data-bs-slide-to="{{ forloop.counter0 }}">
+                                            <img src="{{ image.image.url }}" class="d-block w-100" alt="{{ product.name }} - تصویر {{ forloop.counter }}">
+                                        </div>
+                                    {% endfor %}
+                                {% else %}
+                                    <div class="carousel-item active">
+                                        <img src="{% static 'mainpage/img/default.jpg' %}" class="d-block w-100" alt="تصویر پیش‌فرض">
+                                    </div>
+                                {% endif %}
+                            </div>
+
+                            {% if product.img.all|length > 1 %}
+                                <button class="carousel-control-prev" type="button" data-bs-target="#productCarousel" data-bs-slide="prev">
+                                    <span class="carousel-control-prev-icon"></span>
+                                </button>
+                                <button class="carousel-control-next" type="button" data-bs-target="#productCarousel" data-bs-slide="next">
+                                    <span class="carousel-control-next-icon"></span>
+                                </button>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Thumbnails -->
+                    {% if product.img.all|length > 1 %}
+                        <div class="thumbnail-nav" dir="rtl">
+                            {% for image in product.img.all %}
+                                <img src="{{ image.image.url }}" alt="" class="{% if forloop.first %}active{% endif %}" onclick="changeSlide({{ forloop.counter0 }})">
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+
+                <!-- Product Info -->
+                <div class="col-lg-6">
+                    <div class="product-info text-end" dir="rtl">
+                        <!-- Category -->
+                        {% if product.category %}
+                            <span class="product-category">
+                                <i class="bi bi-grid-3x3-gap-fill me-1"></i>
+                                {{ product.category.name }}
+                            </span>
+                        {% endif %}
+
+                        <!-- Title -->
+                        <h1 class="product-title">{{ product.name }}</h1>
+
+                        <!-- Stock Status -->
+                        {% if product.is_infinite_stock %}
+                        {% elif product.stock_quantity > 0 %}
+                            <div class="stock-status stock-available">
+                                <i class="bi bi-check-circle-fill fs-4"></i>
+                                <span>موجود در انبار ({{ product.stock_quantity }} عدد)</span>
+                            </div>
+                        {% else %}
+                            <div class="stock-status stock-unavailable">
+                                <i class="bi bi-x-circle-fill fs-4"></i>
+                                <span>ناموجود - در انتظار شارژ</span>
+                            </div>
+                        {% endif %}
+
+                        <!-- Price -->
+                        <div class="price-section">
+                            {% if product.is_sale %}
+                                <div class="d-flex align-items-center mb-2">
+                                    <span class="price-original">{{ product.price|intcomma }} ریال</span>
+                                    <span class="discount-badge">تخفیف ویژه</span>
+                                </div>
+                                <div class="price-current">
+                                    {{ product.sale_price|intcomma }}
+                                    <span class="currency">ریال</span>
+                                </div>
+                            {% else %}
+                                <div class="price-normal">
+                                    {{ product.price|intcomma }}
+                                    <span class="currency">ریال</span>
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Order Form -->
+                        {% if product.is_available %}
+                            <form method="post" action="{% url 'cart_add' %}" class="order-form" id="orderForm">
+                                {% csrf_token %}
+                                <input type="hidden" name="action" value="post">
+                                <input type="hidden" name="product_id" value="{{ product.id }}">
+
+                                <!-- Quantity -->
+                                <div class="mb-4">
+                                    <label class="form-label">
+                                        <i class="bi bi-stack me-1"></i>
+                                        تعداد مورد نظر
+                                    </label>
+                                    <div class="quantity-selector justify-content-end">
+                                        <button type="button" class="quantity-btn" onclick="changeQty(-1)">
+                                            <i class="bi bi-dash"></i>
+                                        </button>
+                                        <input type="number" name="product_qty" id="qty-cart" class="quantity-input" value="1" min="1" max="{{ product.get_available_quantity }}" readonly>
+                                        <button type="button" class="quantity-btn" onclick="changeQty(1)">
+                                            <i class="bi bi-plus"></i>
+                                        </button>
+                                    </div>
+                                    {% if not product.is_infinite_stock %}
+                                        <small class="text-muted d-block mt-2">
+                                            <i class="bi bi-info-circle me-1"></i>
+                                            حداکثر {{ product.stock_quantity }} عدد قابل سفارش است
+                                        </small>
+                                    {% endif %}
+                                </div>
+
+                                <!-- User Description -->
+                                <div class="mb-4">
+                                    <label for="user_description" class="form-label">
+                                        <i class="bi bi-pencil-square me-1"></i>
+                                        توضیحات سفارش شما
+                                    </label>
+                                    <textarea
+                                        name="user_description"
+                                        id="user_description"
+                                        class="description-textarea"
+                                        placeholder="ابعاد دقیق، رنگ مورد نظر، متن روی محصول یا هر توضیح خاصی که مد نظر دارید را اینجا بنویسید..."
+                                        maxlength="1000"
+                                    ></textarea>
+                                    <div class="description-hint">
+                                        <i class="bi bi-info-circle me-1"></i>
+                                        این توضیحات برای تیم طراحی ما ارسال می‌شود
+                                    </div>
+                                </div>
+
+                                <!-- Submit Button -->
+                                <button type="submit" class="btn btn-primary btn-add-cart" id="addToCartBtn">
+                                    <i class="bi bi-cart-plus me-2"></i>
+                                    افزودن به سبد خرید
+                                </button>
+                            </form>
+                        {% else %}
+                            <div class="alert alert-danger d-flex align-items-center gap-3 p-4 rounded-3" role="alert">
+                                <i class="bi bi-exclamation-triangle-fill fs-2"></i>
+                                <div>
+                                    <h5 class="alert-heading mb-1">محصول ناموجود است</h5>
+                                    <p class="mb-0">متأسفانه این محصول در حال حاضر در انبار موجود نیست. می‌توانید از محصولات مشابه دیدن کنید.</p>
+                                </div>
+                            </div>
+                            <a href="{% url 'category_summary' %}" class="btn btn-outline-primary w-100 py-3 rounded-3 mt-3">
+                                <i class="bi bi-grid me-2"></i>
+                                مشاهده محصولات مشابه
+                            </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Description Section -->
+            {% if product.description_admin %}
+                <div class="description-section text-end" dir="rtl">
+                    <h3 class="description-title">
+                        <i class="bi bi-info-circle-fill me-2 text-primary"></i>
+                        مشخصات و جزئیات محصول
+                    </h3>
+                    <div class="description-content">
+                        {{ product.description_admin|linebreaks }}
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    {% else %}
+        <!-- Empty State -->
+        <div class="container">
+            <div class="empty-state">
+                <i class="bi bi-box-seam"></i>
+                <h3 class="text-muted mb-3">محصول مورد نظر یافت نشد</h3>
+                <p class="text-muted mb-4">متأسفانه محصولی با این مشخصات در سیستم وجود ندارد.</p>
+                <a href="{% url 'index' %}" class="btn btn-primary btn-lg rounded-pill px-5">
+                    <i class="bi bi-house me-2"></i>
+                    بازگشت به صفحه اصلی
+                </a>
+            </div>
+        </div>
+    {% endif %}
+
+{% endblock %}
+
+{% block js %}
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'mainpage/lib/wow/wow.min.js' %}"></script>
+    <script src="{% static 'mainpage/lib/easing/easing.min.js' %}"></script>
+    <script src="{% static 'mainpage/lib/waypoints/waypoints.min.js' %}"></script>
+    <script src="{% static 'mainpage/lib/counterup/counterup.min.js' %}"></script>
+    <script src="{% static 'mainpage/lib/owlcarousel/owl.carousel.min.js' %}"></script>
+    <script src="{% static 'mainpage/lib/isotope/isotope.pkgd.min.js' %}"></script>
+    <script src="{% static 'mainpage/lib/lightbox/js/lightbox.min.js' %}"></script>
+    <script src="{% static 'mainpage/js/main.js' %}"></script>
+
+    <script>
+        // Thumbnail Navigation
+        function changeSlide(index) {
+            const carousel = document.getElementById('productCarousel');
+            const bsCarousel = bootstrap.Carousel.getInstance(carousel);
+            bsCarousel.to(index);
+
+            // Update active thumbnail
+            document.querySelectorAll('.thumbnail-nav img').forEach((img, i) => {
+                img.classList.toggle('active', i === index);
+            });
+        }
+
+        // Quantity Selector
+        function changeQty(delta) {
+            const input = document.getElementById('qty-cart');
+            const currentVal = parseInt(input.value);
+            const maxVal = parseInt(input.max) || 999999;
+            const newVal = currentVal + delta;
+
+            if (newVal >= 1 && newVal <= maxVal) {
+                input.value = newVal;
+            }
+        }
+
+        // Form Submit with Loading State
+        document.getElementById('orderForm')?.addEventListener('submit', function(e) {
+            const btn = document.getElementById('addToCartBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>در حال افزودن...';
+        });
+
+        // Sync carousel with thumbnails
+        document.getElementById('productCarousel')?.addEventListener('slide.bs.carousel', function (e) {
+            document.querySelectorAll('.thumbnail-nav img').forEach((img, i) => {
+                img.classList.toggle('active', i === e.to);
+            });
+        });
+
+        // Textarea auto-resize
+        const textarea = document.getElementById('user_description');
+        if (textarea) {
+            textarea.addEventListener('input', function() {
+                this.style.height = 'auto';
+                this.style.height = (this.scrollHeight) + 'px';
+            });
+        }
+    </script>
+{% endblock %}

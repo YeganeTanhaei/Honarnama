@@ -1,0 +1,125 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load humanize %}
+
+{% block head %}
+    <link href="{% static 'mainpage/img/favicon.icon' %}" rel="icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500&family=Roboto:wght@500;700;900&display=swap"
+          rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="{% static 'mainpage/lib/animate/animate.min.css' %}" rel="stylesheet">
+    <link href="{% static 'mainpage/lib/owlcarousel/assets/owl.carousel.min.css' %}" rel="stylesheet">
+    <link href="{% static 'mainpage/lib/lightbox/css/lightbox.min.css' %}" rel="stylesheet">
+    <link href="{% static 'mainpage/css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'mainpage/css/style.css' %}" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Vazirmatn', sans-serif; 
+        }
+
+        .list-group-item.active {
+            background-color: #fff !important;
+            color: #800080FF !important;
+            border-right: 4px solid #af02af !important;
+            font-weight: bold;
+        }
+
+        .list-group-item {
+            color: #444;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .list-group-item:hover {
+            background-color: #f1f1f1;
+        }
+
+        .hov-card {
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .hov-card:hover {
+            transform: translateY(-5px);
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+    <div class="container py-5" dir="rtl">
+        <div class="row">
+            <div class="col-lg-3 mb-4">
+                <div class="card shadow-sm border-0">
+                    <div class="list-group list-group-flush p-0">
+                        <a href="#" class="list-group-item list-group-item-action active py-3 border-0">
+                            <i class="bi bi-house-door ms-2"></i>پنل کاربری
+                        </a>
+                        <a href="{% url 'cart_summary' %}" class="list-group-item list-group-item-action py-3 border-0">
+                            <i class="bi bi-basket ms-2"></i> سبد خرید
+                        </a>
+                        <a href="{% url 'update_user' %}" class="list-group-item list-group-item-action py-3 border-0">
+                            <i class="bi bi-heart ms-2"></i>ویرایش حساب کاربری
+                        </a>
+                        <a href="{% url 'update_information' %}"
+                           class="list-group-item list-group-item-action py-3 border-0">
+                            <i class="bi bi-chat-left-text ms-2"></i>اطلاعات ارسال
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action py-3 border-0">
+                            <i class="bi bi-geo-alt ms-2"></i> آدرس‌ها
+                        </a>
+                        <hr class="my-1">
+                        {% if user.is_authenticated %}
+                            {% if user.is_superuser %}
+                                <a href="{% url 'admin:index' %}"
+                                   class="list-group-item list-group-item-action py-3 border-0">
+                                    <i class="bi bi-geo-alt ms-2"></i> پنل ادمین
+                                </a>
+                                <a href="{% url 'unshipped_dashboard' %}"
+                                   class="list-group-item list-group-item-action py-3 border-0">
+                                    <i class="bi bi-chat-left-text ms-2"></i>سفارش‌های جاری
+                                </a>
+                                <a href="{% url 'shipped_dashboard' %}"
+                                   class="list-group-item list-group-item-action py-3 border-0">
+                                    <i class="bi bi-geo-alt ms-2"></i>سفارش‌های ارسال شده
+                                </a>
+                            {% endif %}
+                        {% endif %}
+                        <hr class="my-1">
+                        <a href="{% url 'logout' %}"
+                           class="list-group-item list-group-item-action py-3 border-0 text-danger">
+                            <i class="bi bi-box-arrow-right ms-2"></i> خروج از حساب
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-9">
+                <div class="card shadow-sm border-0 p-4">
+                    {% block dashboard_content %}
+                        <h4 class="fw-bold mb-4">پنل کاربری</h4>
+                        <p>به پنل کاربری خود خوش آمدید.</p>
+                    {% endblock %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}
+
+{% block js %}
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'mainpage/lib/wow/wow.min.js' %}"></script>
+    <script src="{% static 'mainpage/lib/easing/easing.min.js' %}"></script>
+    <script src="{% static 'mainpage/lib/waypoints/waypoints.min.js' %}"></script>
+    <script src="{% static 'mainpage/lib/counterup/counterup.min.js' %}"></script>
+    <script src="{% static 'mainpage/lib/owlcarousel/owl.carousel.min.js' %}"></script>
+    <script src="{% static 'mainpage/lib/isotope/isotope.pkgd.min.js' %}"></script>
+    <script src="{% static 'mainpage/lib/lightbox/js/lightbox.min.js' %}"></script>
+    <script src="{% static 'mainpage/js/main.js' %}"></script>
+{% endblock %}
+

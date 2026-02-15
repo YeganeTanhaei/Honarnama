@@ -1,0 +1,35 @@
+{% extends 'basedashboard.html' %}
+{% load static %}
+{% block head %}
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn&display=swap" rel="stylesheet">
+	<style>
+        body, h1, h2, h3, h4, h5, h6, p, a, button, input {
+            font-family: 'Vazirmatn', sans-serif !important;
+        }
+    </style>
+{% endblock %}
+{% block dashboard_content %}
+    <!-- Register Form Start -->
+    <div class="container-fluid p-0 mb-5 wow fadeIn" data-wow-delay="0.1s">
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-md-6 text-end">
+                    <h3 class="text-center text-primary fw-medium mb-4">اطلاعات شما</h3>
+                    <form method="POST" action="{% url 'update_information' %}">
+                        {% csrf_token %}
+                        {{ form.as_p }}
+                        <br>
+                        <h3 class="text-center text-primary fw-medium mb-4"> اطلاعات مربوط به ارسال</h3>
+                        {{ shipping_form.as_p }}
+                        <div class="d-flex justify-content-center">
+                            <button type="submit" class="btn btn-primary py-6 px-5" style="border-radius: 20px;">
+                                ثبت
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Register Form End -->
+{% endblock %}

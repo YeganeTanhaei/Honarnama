@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="3ebb645c-f759-4288-ab91-207bd04a14e0" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/.env" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/Honarnama.iml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/profiles_settings.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Honarnama/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Honarnama/asgi.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Honarnama/settings.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Honarnama/urls.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Honarnama/wsgi.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cart/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cart/admin.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cart/apps.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cart/cart.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cart/context_processors.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cart/migrations/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cart/models.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cart/templates/cart/cart_summary.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cart/tests.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cart/urls.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cart/views.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mainpage/forms.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mainpage/migrations/0005_profile.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mainpage/migrations/0006_profile_old_cart.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mainpage/migrations/0007_profile_postal_code.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mainpage/migrations/0008_remove_profile_address1_remove_profile_address2_and_more.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mainpage/migrations/0009_alter_profile_address.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mainpage/migrations/0010_category_parent_alter_profile_old_cart.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mainpage/migrations/0011_alter_category_options_alter_category_name.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mainpage/migrations/0012_alter_category_options_alter_category_parent.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mainpage/migrations/0013_product_main_category_alter_product_category.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mainpage/migrations/0014_product_max_height_cm_product_max_width_cm_and_more.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mainpage/migrations/0015_remove_product_max_height_cm_and_more.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mainpage/migrations/0016_alter_product_unit_price.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mainpage/migrations/0017_remove_product_description_admin_and_more.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mainpage/migrations/0018_remove_product_price_product_description_admin_and_more.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mainpage/migrations/0019_remove_product_description_admin_and_more.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mainpage/migrations/0020_remove_product_price_product_description_admin_and_more.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mainpage/migrations/0021_remove_product_custom_height_and_more.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mainpage/migrations/0022_contactus_remove_businesscard_category_and_more.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mainpage/migrations/0023_brand.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mainpage/migrations/0024_teammember_alter_brand_image.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mainpage/migrations/0025_delete_productcategory.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mainpage/migrations/0026_product_is_infinite_stock_product_stock_quantity.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mainpage/migrations/0027_remove_product_design_file.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mainpage/migrations/0028_orderitem_user_description.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mainpage/migrations/0029_remove_orderitem_user_description.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mainpage/migrations/0030_alter_product_description_admin.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mainpage/static/mainpage/img/IMG_0130.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mainpage/static/mainpage/img/IMG_9974.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mainpage/static/mainpage/img/honarnama.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mainpage/templates/mainpage/categories.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mainpage/templates/mainpage/category_products.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mainpage/templates/mainpage/category_summary.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mainpage/templates/mainpage/login.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mainpage/templates/mainpage/product.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mainpage/templates/mainpage/register.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mainpage/templates/mainpage/search.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mainpage/templates/mainpage/sub_category_list.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mainpage/templates/mainpage/update_information.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mainpage/templates/mainpage/update_password.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mainpage/templates/mainpage/update_user.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mainpage/urls.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/manage.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/media/brands/2026/01/02/Mahram-Logo.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/media/brands/2026/01/02/قوه_قضايیه.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/media/products_images/2025/12/29/carousel-1.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/media/products_images/2025/12/29/carousel-1_1wwJh6O.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/media/products_images/2025/12/29/carousel-1_khRTHx7.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/media/products_images/2025/12/29/carousel-2_Cuc20L0.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/media/products_images/2026/01/01/carousel-3_U7vtzAV.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/media/products_images/2026/02/15/IMG_0010.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/media/products_images/2026/02/15/IMG_0010_ypZ3KVA.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/media/products_images/2026/02/15/IMG_0012.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/media/products_images/2026/02/15/IMG_0013.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/media/products_images/2026/02/15/IMG_0013_T0gU6Xw.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/media/products_images/2026/02/15/IMG_0014.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/media/products_images/2026/02/15/IMG_9981.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/media/products_images/2026/02/15/IMG_9988.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/media/products_images/2026/02/15/IMG_9988_kW3vpWn.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/media/products_images/2026/02/15/IMG_9989.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/media/products_images/2026/02/15/IMG_9990.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/media/products_images/2026/02/15/IMG_9990_rywwlLI.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/media/products_images/2026/02/15/IMG_9997.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/media/products_images/2026/02/15/IMG_9997_PmWmFh3.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/media/team_member/2026/01/02/team-3.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/payment/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/payment/admin.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/payment/apps.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/payment/forms.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/payment/migrations/0001_initial.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/payment/migrations/0002_shippingaddress_postal_code.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/payment/migrations/0003_order_orderitem.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/payment/migrations/0004_remove_shippingaddress_address2_and_more.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/payment/migrations/0005_rename_address1_shippingaddress_address.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/payment/migrations/0006_rename_address_shippingaddress_shipping_address_and_more.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/payment/migrations/0007_order_shipped.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/payment/migrations/0008_alter_order_email.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/payment/migrations/0009_order_date_shipped.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/payment/migrations/0010_orderitem_user_description.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/payment/migrations/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/payment/models.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/payment/templates/payment/billing_information.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/payment/templates/payment/checkout.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/payment/templates/payment/orders.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/payment/templates/payment/payment_success.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/payment/templates/payment/process_order.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/payment/templates/payment/shipped_dashboard.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/payment/templates/payment/unshipped_dashboard.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/payment/tests.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/payment/urls.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/payment/views.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/templates/base.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/templates/basedashboard.html" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="DjangoConsoleOptions" custom-start-script="import sys; print('Python %s on %s' % (sys.version, sys.platform))&#10;import django; print('Django %s' % django.get_version())&#10;sys.path.extend([WORKING_DIR_AND_PYTHON_PATHS])&#10;if 'setup' in dir(django): django.setup()&#10;import django_manage_shell; django_manage_shell.run(PROJECT_ROOT)">
+    <option name="myCustomStartScript" value="import sys; print('Python %s on %s' % (sys.version, sys.platform))&#10;import django; print('Django %s' % django.get_version())&#10;sys.path.extend([WORKING_DIR_AND_PYTHON_PATHS])&#10;if 'setup' in dir(django): django.setup()&#10;import django_manage_shell; django_manage_shell.run(PROJECT_ROOT)" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Python Script" />
+        <option value="HTML File" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 1
+}</component>
+  <component name="ProjectId" id="2zuC4KqiOxePZMxsWrq5omE5Xwq" />
+  <component name="ProjectLevelVcsManager" settingsEditedManually="true">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ASKED_ADD_EXTERNAL_FILES&quot;: &quot;true&quot;,
+    &quot;DefaultHtmlFileTemplate&quot;: &quot;HTML File&quot;,
+    &quot;RunOnceActivity.OpenDjangoStructureViewOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;django.template.preview.state&quot;: &quot;SHOW_EDITOR&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  }
+}</component>
+  <component name="RunManager">
+    <configuration name="Honarnama" type="Python.DjangoServer" factoryName="Django server">
+      <module name="Honarnama" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="" />
+      <option name="IS_MODULE_SDK" value="false" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="launchJavascriptDebuger" value="false" />
+      <option name="port" value="8000" />
+      <option name="host" value="localhost" />
+      <option name="additionalOptions" value="" />
+      <option name="browserUrl" value="" />
+      <option name="runTestServer" value="false" />
+      <option name="runNoReload" value="false" />
+      <option name="useCustomRunCommand" value="false" />
+      <option name="customRunCommand" value="" />
+      <method v="2" />
+    </configuration>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-js-predefined-1d06a55b98c1-0b3e54e931b4-JavaScript-PY-241.18034.82" />
+        <option value="bundled-python-sdk-975db3bf15a3-2767605e8bc2-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-241.18034.82" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="3ebb645c-f759-4288-ab91-207bd04a14e0" name="Changes" comment="" />
+      <created>1752571379579</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1752571379579</updated>
+      <workItem from="1752571885342" duration="77000" />
+      <workItem from="1752578505289" duration="611000" />
+      <workItem from="1752586445954" duration="3687000" />
+      <workItem from="1752594738163" duration="527000" />
+      <workItem from="1752676494348" duration="3829000" />
+      <workItem from="1752730362042" duration="2912000" />
+      <workItem from="1753272477419" duration="4419000" />
+      <workItem from="1753284455054" duration="2306000" />
+      <workItem from="1753338014834" duration="3770000" />
+      <workItem from="1753360329861" duration="6998000" />
+      <workItem from="1753533385412" duration="6989000" />
+      <workItem from="1753595514766" duration="6049000" />
+      <workItem from="1753613585607" duration="2910000" />
+      <workItem from="1753624395501" duration="1316000" />
+      <workItem from="1753710820097" duration="2396000" />
+      <workItem from="1753770581687" duration="5870000" />
+      <workItem from="1753797307047" duration="3709000" />
+      <workItem from="1753884192639" duration="3117000" />
+      <workItem from="1753943331894" duration="2438000" />
+      <workItem from="1754238169327" duration="513000" />
+      <workItem from="1754300166538" duration="873000" />
+      <workItem from="1754319957208" duration="2863000" />
+      <workItem from="1754323320098" duration="2685000" />
+      <workItem from="1754404422389" duration="6695000" />
+      <workItem from="1754490224897" duration="5403000" />
+      <workItem from="1754552001096" duration="5190000" />
+      <workItem from="1754576289647" duration="402000" />
+      <workItem from="1754641734505" duration="2557000" />
+      <workItem from="1754747580152" duration="4332000" />
+      <workItem from="1754836447208" duration="4600000" />
+      <workItem from="1755009260165" duration="4198000" />
+      <workItem from="1755095695421" duration="3070000" />
+      <workItem from="1755181570998" duration="3516000" />
+      <workItem from="1755352896352" duration="6938000" />
+      <workItem from="1755441488753" duration="3763000" />
+      <workItem from="1758527390900" duration="23000" />
+      <workItem from="1759991975810" duration="553000" />
+      <workItem from="1759992737847" duration="1223000" />
+      <workItem from="1760079302350" duration="384000" />
+      <workItem from="1760974316997" duration="2793000" />
+      <workItem from="1761029145248" duration="200000" />
+      <workItem from="1762791980371" duration="1352000" />
+      <workItem from="1764685012647" duration="6462000" />
+      <workItem from="1765202842540" duration="4764000" />
+      <workItem from="1765901074099" duration="249000" />
+      <workItem from="1766419268929" duration="2834000" />
+      <workItem from="1766648646869" duration="36000" />
+      <workItem from="1767009917001" duration="11740000" />
+      <workItem from="1767079894192" duration="878000" />
+      <workItem from="1767271975515" duration="6918000" />
+      <workItem from="1767285937810" duration="1020000" />
+      <workItem from="1767335969340" duration="17416000" />
+      <workItem from="1768930379681" duration="273000" />
+      <workItem from="1769785374546" duration="240000" />
+      <workItem from="1770899423089" duration="102000" />
+      <workItem from="1770966591961" duration="4135000" />
+      <workItem from="1771080144985" duration="9663000" />
+      <workItem from="1771159282730" duration="3790000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <option name="ADD_EXTERNAL_FILES_SILENTLY" value="true" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/mainpage/views.py</url>
+          <line>77</line>
+          <option name="timeStamp" value="1" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/mainpage/views.py</url>
+          <line>208</line>
+          <option name="timeStamp" value="2" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/mainpage/admin.py</url>
+          <line>53</line>
+          <option name="timeStamp" value="8" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/mainpage/views.py</url>
+          <line>90</line>
+          <option name="timeStamp" value="9" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
+  </component>
+</project>
